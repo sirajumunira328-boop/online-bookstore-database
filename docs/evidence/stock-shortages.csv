@@ -1,0 +1,4 @@
+book_id,title,stock_quantity,reorder_level,shortage
+B01,Query Design Notes,3,12,9
+B08,Retail Planning,2,9,7
+B04,Numbers and Networks,4,10,6

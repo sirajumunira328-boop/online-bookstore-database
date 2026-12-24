@@ -1,0 +1,5 @@
+status,orders,total
+Cancelled,1,225
+Delivered,3,210.5
+Pending,2,106
+Shipped,2,342
