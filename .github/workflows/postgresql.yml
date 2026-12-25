@@ -1,0 +1,41 @@
+name: PostgreSQL checks
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: bookstore_demo
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci-only-password
+        options: >-
+          --health-cmd "pg_isready -U postgres -d bookstore_demo"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run SQL scripts
+        env:
+          POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          for script in sql/01_setup.sql sql/02_sample_data.sql sql/03_restock.sql sql/04_reports.sql sql/05_checks.sql sql/06_demo.sql; do
+            echo "$script"
+            docker exec -i "$POSTGRES_CONTAINER" psql -X -U postgres -d bookstore_demo -v ON_ERROR_STOP=1 < "$script"
+          done
+
+      - name: Check concurrent deliveries
+        env:
+          POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        run: bash tests/concurrency.sh
