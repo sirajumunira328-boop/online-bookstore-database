@@ -2,7 +2,7 @@
 
 The starting eight-table schema was supplied for university database work. Sirajum Munira's original analysis compared stock with reorder levels, joined customer and order data, used nested MAX and MIN queries, and recorded a pending restock with INSERT ... RETURNING. This version retains those query methods and table relationships. The original supplied records are not published; the catalogue and orders are fictional replacements.
 
-The portfolio revision adds the receipt table, approval and receiving functions, reconciliation views, sample data and validation scripts with AI assistance. The basic stock and order reports were checked with a portable local database; the PostgreSQL-specific functions and concurrent tests need an actual PostgreSQL run.
+The database was extended with a receipt table, restocking functions, reconciliation views and automated validation tests, with AI assistance during development. All six SQL scripts passed automated testing on PostgreSQL 16 through GitHub Actions. Separate database sessions were also used to verify that simultaneous deliveries and repeated delivery requests do not produce incorrect inventory counts.
 
 ## Relationships
 
